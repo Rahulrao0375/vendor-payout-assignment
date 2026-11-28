@@ -1,0 +1,19 @@
+Go final verification
+Date: 2026-11-28 20:46:39 +05:30
+Toolchain: go1.27.4 windows/amd64
+go.mod directive: 1.26.0
+Repository integration tests: isolated random schemas in local vendor_payout_test database.
+
+Command: go test -count=1 -cover ./...
+	github.com/rahulyadav/vendor-payout/cmd/server		coverage: 0.0% of statements
+ok  	github.com/rahulyadav/vendor-payout/internal/domain	1.661s	coverage: 100.0% of statements
+ok  	github.com/rahulyadav/vendor-payout/internal/handler	2.109s	coverage: 91.3% of statements
+ok  	github.com/rahulyadav/vendor-payout/internal/repository	4.797s	coverage: 77.9% of statements
+ok  	github.com/rahulyadav/vendor-payout/internal/service	1.660s	coverage: 95.1% of statements
+Exit code: 0
+Command: go vet ./...
+(no output)
+Exit code: 0
+Command: go mod verify
+all modules verified
+Exit code: 0

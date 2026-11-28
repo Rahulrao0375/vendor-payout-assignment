@@ -1,0 +1,98 @@
+name: Vendor Payout CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: Go race, PostgreSQL integration, and frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: payout_ci
+          POSTGRES_USER: payout
+          POSTGRES_PASSWORD: payout_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U payout -d payout_ci"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://payout:payout_ci_only@127.0.0.1:5432/payout_ci?sslmode=disable
+      CGO_ENABLED: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: go.sum
+      - name: Go tests with race detector and isolated database schemas
+        run: go test -race -count=1 ./...
+      - name: Go static checks
+        run: go vet ./...
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: web
+        run: npm ci
+      - name: Frontend tests
+        working-directory: web
+        run: npm test
+      - name: Frontend production build
+        working-directory: web
+        run: npm run build
+      - name: Dependency audit
+        working-directory: web
+        run: npm audit --audit-level=high
+
+  compose:
+    name: Fresh Compose stack and HTTP acceptance
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: vendor-payout-ci
+      APP_PORT: "8080"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build and wait for the fresh stack
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Check readiness and compiled frontend
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8080/health/ready
+          curl --fail --silent --show-error http://127.0.0.1:8080/ > /dev/null
+      - name: Run the HTTP acceptance suite against Docker
+        run: python3 scripts/verify_api.py --base-url http://127.0.0.1:8080
+      - name: Diagnose a failed stack
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+      - name: Remove this job's disposable stack and volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans

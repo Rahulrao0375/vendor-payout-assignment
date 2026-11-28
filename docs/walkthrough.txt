@@ -1,0 +1,103 @@
+CLEARLEDGER: CODE WALKTHROUGH
+
+Start here
+----------
+This is a shipment-to-weekly-payout workflow, built with Go/Echo, PostgreSQL,
+React, TypeScript and Tailwind. The web interface and API share one origin.
+Docker Compose builds the UI and server and starts PostgreSQL. Read README.md
+for setup, every API example, limits, assumptions and scaling discussion.
+
+1. Trace one upload
+-------------------
+internal/handler/http.go accepts a bounded multipart request with one file field.
+It calls Service.Upload rather than accessing PostgreSQL. The service reads
+RFC-style CSV, validates the header and each record, and keeps physical source
+line numbers. Invalid records are reported; valid records reach the repository.
+The repository uses global shipment-ID uniqueness and a transaction to insert
+the new rows. Existing valid IDs count as duplicates. SQL is parameterized.
+
+Why exact decimals? A weight of 5.0000001 kg must attract the surcharge while
+5.0000 kg must not. A fixed-scale column or binary float could erase that
+distinction. Validation uses big.Rat; PostgreSQL stores unrounded NUMERIC.
+
+2. Explain the payment formula
+------------------------------
+The first 500 shipments cost INR 12 each; only the excess costs INR 10 each.
+Add INR 2 for EACH shipment over 5 kg. Deduct 2% TDS with half-up rounding.
+Money is checked int64 paise internally, then formatted as two-decimal strings.
+The browser also uses integer paise/BigInt instead of summing floating values.
+
+Example: 520 deliveries, 10 heavy:
+  500 * 12 + 20 * 10 + 10 * 2 = gross 6220.00
+  TDS 124.40; net 6095.60.
+See internal/domain/money.go and its table/fuzz tests.
+
+3. Explain ISO weeks
+---------------------
+internal/domain/week.go strictly validates YYYY-Www, including whether week 53
+exists in that ISO year. Queries use Monday inclusive to next Monday exclusive,
+in UTC. An ISO week-year can differ from the calendar year of a shipment date.
+
+4. Explain calculation and approval
+-----------------------------------
+A database constraint permits one payout per vendor/week. Recalculation refreshes
+DRAFT values and preserves the UUID. APPROVED and SENT snapshots are unchanged.
+Only DRAFT -> APPROVED -> SENT is valid. Repeated or skipped actions return 409.
+Malformed input is 400, an unknown valid UUID is 404, unexpected failures are 500.
+
+Subtle case: a shipment arrives after calculation but before approval. Approval
+compares the draft with the current shipment aggregate under the same mutation
+lock and returns 409 if it is stale. The user recalculates and then approves.
+New shipments for a finalized vendor/week are rejected with a row-level reason.
+This avoids silently omitting an accepted shipment from a finalized payment.
+
+5. Explain transactions and concurrency
+---------------------------------------
+Every mutation holds a transaction-scoped PostgreSQL advisory lock. Status
+changes also lock the payout row. This gives uploads, calculations, approvals
+and sends a simple consistent ordering, including across multiple app instances.
+A failure rolls back the full operation. Lists use a repeatable-read snapshot
+without the mutation lock, so count and page items agree.
+
+Tradeoff: one mutation at a time is deliberately conservative. For a larger
+system, use staging/COPY plus background jobs and consistent vendor/week locks,
+then measure query, lock-wait and request latency before adding concurrency.
+The README includes the required one-million-shipments-per-week scaling plan.
+
+6. Explain idempotent sends
+---------------------------
+An optional Idempotency-Key is saved with the successful response in the SAME
+transaction as APPROVED -> SENT. Same key + same payout replays success. Same
+key + another payout conflicts. Failed requests do not consume the key. A new
+key cannot bypass a SENT status. Concurrent same-key requests have one original
+transition and replay the saved result thereafter.
+
+The UI retains the same key during retries and reloads. It still relies on the
+server to validate state. SENT is a workflow state, not an actual money transfer.
+A payment provider would require an outbox, provider idempotency and reconciliation.
+
+7. Explain frontend ownership
+-----------------------------
+web/src/App.tsx coordinates upload, week selection, calculation and pagination.
+web/src/lib/api.ts owns the API contract. format.ts owns exact display and ISO
+week helpers. ConfirmSend.tsx implements confirmation and keyboard focus behavior.
+Loading, empty, validation-error and network-error states are visible. Large
+tables scroll horizontally; overview cards stack on narrow mobile screens.
+
+8. Demonstrate meaningful tests
+-------------------------------
+Domain: slab boundaries 0/500/501, heavy boundary, rounding, ISO years and overflow.
+Service: BOM/quoted/multiline CSV, partial success, NUL/UTF-8, dates and duplicates.
+Handlers: contracts and 400/404/409/500 mappings, readiness and SPA/API separation.
+PostgreSQL: real rollback, stale draft, immutable snapshots and concurrent sends.
+Frontend: exact formatting, reports, pagination, transitions and retry behavior.
+HTTP acceptance: scripts/verify_api.py checks the running PostgreSQL-backed API.
+
+Do not claim that unit-test coverage proves every production behavior. Consult
+verification-results.txt for the checks actually executed and their limitations.
+
+Before submission
+------------------
+Run docker compose up --build on a Docker-enabled machine, follow the sample
+walkthrough in README.md, and verify the Git repository is accessible to the
+reviewer. Read and be able to explain the code, assumptions and tradeoffs.

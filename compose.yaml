@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      APP_ADDR: ":8080"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-payout}:${POSTGRES_PASSWORD:-payout_local_only}@db:5432/${POSTGRES_DB:-vendor_payout}?sslmode=disable"
+      STATIC_DIR: /app/web
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-vendor_payout}"
+      POSTGRES_USER: "${POSTGRES_USER:-payout}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-payout_local_only}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  postgres_data:

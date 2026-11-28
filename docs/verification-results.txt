@@ -1,0 +1,67 @@
+VENDOR PAYOUT ASSIGNMENT: VERIFICATION RECORD
+Verification date: 28 November 2026 (Asia/Kolkata)
+
+Executed locally
+----------------
+Environment: Windows; Go 1.27.4; Node.js 24.22.3; PostgreSQL 17.12.
+The API and compiled frontend ran together against an isolated local PostgreSQL
+instance. No production systems or real payment providers were involved.
+
+1. Live HTTP acceptance: 20 named groups passed, 0 failed, 0 skipped.
+   See acceptance-results.txt and scripts/verify_api.py.
+   Covers the sample's row-5 rejection, 500/501 and 520/10-heavy calculations,
+   exact >5 kg boundary, ISO years, malformed CSV, invalid input, duplicates,
+   pagination, state conflicts, stale drafts, idempotency and concurrent requests.
+
+2. Frontend: 23 tests passed across 3 test files.
+   TypeScript compilation and the production Vite build passed.
+   npm audit reported 0 known vulnerabilities in the installed graph.
+   See ../web/docs/TESTING.md for scope and reproducible commands.
+
+3. Browser verification against the real API:
+   DRAFT -> APPROVED -> SENT completed successfully through the dashboard,
+   including its confirmation dialog and server-refreshed state.
+   Desktop at 1440px and mobile at 390px were inspected. Mobile overview cards
+   stack and the document does not overflow horizontally; the table scrolls.
+   Temporary viewport overrides were reset after inspection.
+
+4. Domain fuzzing: 601,972 generated executions passed in the recorded 5-second
+   run, using an independent big-integer oracle for the money calculation.
+
+5. Go unit, HTTP-handler and PostgreSQL integration tests:
+   go test -count=1 -cover ./... passed with TEST_DATABASE_URL set.
+   Domain coverage: 100.0%; handlers: 91.3%; service: 95.1%; repository: 77.9%.
+   cmd/server has no unit-test coverage; startup/readiness are exercised by the
+   running application checks. Database tests use random owned schemas and
+   clean up only those schemas; public data is not truncated or dropped.
+   go vet ./... and go mod verify also passed (all modules verified).
+   See go-test-results.txt for raw command output.
+
+6. Backend dependency scan after patching:
+   Echo v4.16.3; pgx v5.9.2; module minimum Go version 1.26.0.
+   Official govulncheck ./... exited 0 with no reachable vulnerabilities and
+   no imported-package vulnerabilities. Three advisories in required modules'
+   unused packages remain documented in go-vulnerability-scan.txt. This is
+   not a claim that every package in the dependency graph has zero advisories.
+   The 20 HTTP groups above were rerun after these dependency updates.
+
+7. Linux/amd64 backend cross-compilation passed with CGO_ENABLED=0, trimpath
+   and the same Go 1.27.4 toolchain used in Docker. This verifies compilation,
+   not execution of the Linux binary or the container image.
+
+8. Fresh native database startup was checked after the final rebuild. The
+   exact assignment sample returned 3 inserts and row 5's invalid date, then
+   calculated V001 net 25.48 and V002 net 11.76 for 2026-W47.
+
+Not executed locally
+--------------------
+- Docker Compose startup/build: this computer has no Docker executable/daemon.
+  Dockerfile and Compose configuration are supplied. The authored GitHub CI
+  workflow builds a fresh stack and runs the HTTP suite; CI has not yet run.
+- Go race detector: this Windows environment has no supported C compiler.
+  The Linux CI workflow runs go test -race with PostgreSQL integration enabled.
+- GitHub Actions execution: the workflow was authored and structurally validated
+  locally; a successful remote CI run has not been observed during authoring.
+
+This record describes executed checks and their limits. It does not guarantee
+undisclosed evaluator tests or claim a Docker/CI result that was not observed.

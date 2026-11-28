@@ -1,0 +1,12 @@
+.git
+.env
+**/node_modules
+web/dist
+.local
+bin
+coverage*
+*.exe
+*.log
+**/__pycache__
+*.pyc
+**/*.tsbuildinfo

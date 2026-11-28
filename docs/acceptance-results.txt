@@ -1,0 +1,28 @@
+Vendor Payout API acceptance checks
+Base URL: http://127.0.0.1:18080
+Run prefix: QAc439fd155b38
+Creates test data and finalized payouts; use an isolated test database.
+
+[PASS] API connectivity, list response and public-ID contract
+[PASS] sample CSV partial acceptance and row-5 rejection
+[PASS] duplicates across requests, within one file and across vendors
+[PASS] invalid fields/weights skip rows while valid tail persists
+[PASS] headers, BOM, reordered columns, whitespace and empty files
+[PASS] malformed quoted record preserves valid prefix
+[PASS] 500/501 slab boundary, 520 worked example and exact >5kg threshold
+[PASS] zero-shipment week creates no payouts
+[PASS] ISO week-year boundaries, valid week53 and Monday/Sunday inclusion
+[PASS] bad/missing input400 and missing-resource404
+[PASS] invalid pagination parameters and bounds
+[PASS] stable pagination, totals, defaults and empty final page
+[PASS] workflow conflicts and global successful-key replay
+[PASS] DRAFT recalculation and finalized-payout late-row policy
+[PASS] outdated DRAFT approval conflicts until recalculated
+[PASS] concurrent duplicate uploads count exactly once
+[PASS] concurrent calculations preserve one vendor/week payout
+[PASS] concurrent keyless sends transition exactly once
+[PASS] concurrent same-key sends replay one successful response
+[PASS] concurrent approvals transition exactly once
+
+Summary: 20 passed, 0 failed, 0 skipped (1.11s).
+This verifies the named scenarios; it is not a claim about undisclosed evaluator tests.
