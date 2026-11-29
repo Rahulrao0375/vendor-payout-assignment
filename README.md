@@ -80,6 +80,16 @@ docker compose down
 
 `docker compose down` stops the stack without deleting the named database volume.
 
+### Docker runtime screenshots
+
+Docker Desktop shows the `app` and PostgreSQL `db` services running, with the application exposed on port `8080`. The application logs show successful readiness requests.
+
+![Docker Desktop showing the app and PostgreSQL services running with HTTP 200 readiness logs](docs/screenshots/docker-desktop-running.png)
+
+The VS Code terminal shows the Docker Compose log stream, including repeated `GET /health/ready` requests returning HTTP `200`. These screenshots demonstrate local container startup and readiness; the automated verification commands are documented below.
+
+![VS Code terminal showing Docker Compose application logs and successful readiness checks](docs/screenshots/docker-compose-terminal.png)
+
 ### A quick walkthrough
 
 1. Open the dashboard and select **2026-W47**.
