@@ -47,6 +47,66 @@ describe('vendor payout dashboard', () => {
     expect(screen.getByRole('status')).toHaveTextContent('V001 approved');
   });
 
+  it('separates page total, sent amount and remaining payable', async () => {
+    render(<App />);
+    await screen.findByText('V001');
+    const card = (label: string) => within(screen.getByText(label).closest('article')!);
+    expect(card('Total net payout').getByText('₹18,286.80')).toBeInTheDocument();
+    expect(card('Sent amount').getByText('₹6,095.60')).toBeInTheDocument();
+    expect(card('Remaining payable').getByText('₹12,191.20')).toBeInTheDocument();
+    expect(card('Remaining payable').getByText('Draft + approved on this page')).toBeInTheDocument();
+  });
+
+  it('keeps approved amounts payable, deducts only a successful send and refreshes accurately', async () => {
+    const first = { ...draft, net: '5246.92' };
+    const second = { ...approved, status: 'DRAFT' as const, net: '5246.92' };
+    let current = paged([first, second]);
+    vi.mocked(api.list).mockImplementation(async () => current);
+    vi.mocked(api.approve).mockImplementation(async id => {
+      current = paged(current.items.map(item => item.id === id ? { ...item, status: 'APPROVED' } : item));
+      return current.items.find(item => item.id === id)!;
+    });
+    vi.mocked(api.send).mockRejectedValueOnce(new ApiError(0, 'network_error', 'Send failed. Retry safely.'))
+      .mockImplementationOnce(async id => {
+        current = paged(current.items.map(item => item.id === id ? { ...item, status: 'SENT' } : item));
+        return current.items.find(item => item.id === id)!;
+      });
+    render(<App />);
+    await screen.findByText('V001');
+    const value = (label: string) => screen.getByText(label).closest('article')!.querySelector('strong');
+    expect(value('Remaining payable')).toHaveTextContent('₹10,493.84');
+    await userEvent.click(screen.getByRole('button', { name: 'Approve payout for V001' }));
+    await screen.findByRole('button', { name: 'Send payout for V001' });
+    expect(value('Remaining payable')).toHaveTextContent('₹10,493.84');
+    expect(value('Sent amount')).toHaveTextContent('₹0.00');
+    await userEvent.click(screen.getByRole('button', { name: 'Send payout for V001' }));
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Confirm send' }));
+    await screen.findByRole('alert');
+    expect(value('Remaining payable')).toHaveTextContent('₹10,493.84');
+    await userEvent.click(screen.getByRole('button', { name: 'Send payout for V001' }));
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Confirm send' }));
+    await waitFor(() => expect(value('Remaining payable')).toHaveTextContent('₹5,246.92'));
+    expect(value('Total net payout')).toHaveTextContent('₹10,493.84');
+    expect(value('Sent amount')).toHaveTextContent('₹5,246.92');
+    await userEvent.click(screen.getByRole('button', { name: 'Refresh payouts' }));
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(4));
+    expect(value('Remaining payable')).toHaveTextContent('₹5,246.92');
+  });
+
+  it('shows zero remaining when the page is all sent, and zero totals for an empty page', async () => {
+    vi.mocked(api.list).mockResolvedValueOnce(paged([sent])).mockResolvedValueOnce(paged([]));
+    render(<App />);
+    await screen.findByText('V003');
+    const value = (label: string) => screen.getByText(label).closest('article')!.querySelector('strong');
+    expect(value('Remaining payable')).toHaveTextContent('₹0.00');
+    expect(value('Sent amount')).toHaveTextContent('₹6,095.60');
+    await userEvent.click(screen.getByRole('button', { name: 'Refresh payouts' }));
+    await screen.findByText('A fresh week, a clean slate');
+    for (const label of ['Total net payout', 'Sent amount', 'Remaining payable']) {
+      expect(value(label)).toHaveTextContent('₹0.00');
+    }
+  });
+
   it('requires send confirmation and reuses an idempotency key after a network failure', async () => {
     vi.mocked(api.send).mockRejectedValueOnce(new ApiError(0, 'network_error', 'Connection interrupted. Retry safely.')).mockResolvedValueOnce({ ...approved, status: 'SENT' });
     render(<App />);
@@ -154,6 +214,7 @@ describe('vendor payout dashboard', () => {
     expect(await screen.findByText('V002')).toBeInTheDocument();
     expect(api.list).toHaveBeenLastCalledWith(expect.any(String), 2, 10, expect.any(AbortSignal));
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+    expect(screen.getByText('Remaining payable').closest('article')!.querySelector('strong')).toHaveTextContent('₹6,095.60');
   });
 
   it('does not render a stale response after the week changes', async () => {

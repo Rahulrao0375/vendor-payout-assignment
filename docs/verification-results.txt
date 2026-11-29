@@ -1,5 +1,5 @@
 VENDOR PAYOUT ASSIGNMENT: VERIFICATION RECORD
-Verification date: 28 November 2026 (Asia/Kolkata)
+Verification dates: 28-29 November 2026 (Asia/Kolkata)
 
 Executed locally
 ----------------
@@ -13,7 +13,7 @@ instance. No production systems or real payment providers were involved.
    exact >5 kg boundary, ISO years, malformed CSV, invalid input, duplicates,
    pagination, state conflicts, stale drafts, idempotency and concurrent requests.
 
-2. Frontend: 23 tests passed across 3 test files.
+2. Frontend: 26 tests passed across 3 test files after the29November update.
    TypeScript compilation and the production Vite build passed.
    npm audit reported 0 known vulnerabilities in the installed graph.
    See ../web/docs/TESTING.md for scope and reproducible commands.
@@ -57,11 +57,21 @@ Not executed locally
 --------------------
 - Docker Compose startup/build: this computer has no Docker executable/daemon.
   Dockerfile and Compose configuration are supplied. The authored GitHub CI
-  workflow builds a fresh stack and runs the HTTP suite; CI has not yet run.
+  workflow builds a fresh stack and runs the HTTP suite. The baseline CI run
+  below passed this check on a hosted Linux runner.
 - Go race detector: this Windows environment has no supported C compiler.
   The Linux CI workflow runs go test -race with PostgreSQL integration enabled.
-- GitHub Actions execution: the workflow was authored and structurally validated
-  locally; a successful remote CI run has not been observed during authoring.
+- Hosted baseline verification: both GitHub Actions jobs passed, including Linux
+  race/integration tests, frontend tests/build/audit and fresh Docker acceptance.
+  https://github.com/Rahulrao0375/vendor-payout-assignment/actions/runs/46171290951
+
+29November frontend update
+-------------------------
+The financial cards now distinguish total net, sent and remaining payable for
+the displayed page.26 tests and production compilation passed. Tests include
+approval retaining payable amounts, failed sends retaining amounts, successful
+sends reducing remaining once, refresh, all-sent/empty pages and pagination.
+The live2026-W47 page was inspected: total52469.20, sent5246.92, remaining47222.28.
 
 This record describes executed checks and their limits. It does not guarantee
 undisclosed evaluator tests or claim a Docker/CI result that was not observed.

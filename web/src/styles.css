@@ -42,7 +42,9 @@ h1 span { color: #79977e; }
 .week-picker label { font-size: 10px; font-weight: 600; color: #697c6e; }
 .week-picker input { grid-row: span 2; width: 164px; background: white; border: 1px solid #d8e0d8; padding: 11px 12px; border-radius: 7px; color: #254636; font-size: 12px; }
 .week-picker > span { grid-column: 1; font-size: 10px; color: #8a968d; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 25px; }
+.stats-context { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; font-size: 12px; color: #6c7a65; }
+.stats-context strong { color: #254a3b; font-weight: 650; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 25px; }
 .stat-card { border: 1px solid #e0e6df; border-radius: 11px; background: white; padding: 21px 24px; display: flex; align-items: flex-start; justify-content: space-between; box-shadow: 0 2px 3px #203d2010; }
 .eyebrow { font-size: 11px; font-weight: 500; color: #7b8b80; }
 .stat-number { display: block; font-size: 29px; font-weight: 650; color: #254a3b; letter-spacing: -.8px; margin-top: 12px; font-variant-numeric: tabular-nums; }

@@ -1,6 +1,6 @@
 # Frontend verification
 
-Verified on 28 November 2026 with Node.js 24.22.3. The project declares Node.js 22 or newer. Install the exact dependency graph from the committed lockfile:
+Verified on 29 November 2026 with Node.js 24.22.3. The project declares Node.js 22 or newer. Install the exact dependency graph from the committed lockfile:
 
 ```sh
 npm ci
@@ -11,7 +11,7 @@ npm audit
 
 Results from the final implementation:
 
-- **23 tests passed** across three test files.
+- **26 tests passed** across three test files.
 - **TypeScript compilation and the production build passed.**
 - **npm audit: 0 known vulnerabilities** in the installed dependency graph at the time checked.
 - Production JavaScript: approximately **169 kB uncompressed / 54 kB gzip**.
@@ -34,7 +34,11 @@ Results from the final implementation:
 - Send requests carry the supplied idempotency key; conflict messages remain actionable.
 - Network failures and non-JSON server errors produce safe, readable messages.
 
-`src/App.test.tsx` — thirteen tests:
+`src/App.test.tsx` — sixteen tests:
+
+- Page-scoped total net, sent amount and remaining payable reconcile exactly.
+- Approval and failed sends preserve the payable amount; successful sends reduce it once, including after refresh.
+- All-sent and empty pages show zero remaining; pagination uses the displayed page's amounts.
 
 - Only the valid next action is shown for DRAFT, APPROVED and SENT payouts.
 - Approval refreshes the server's payout state.

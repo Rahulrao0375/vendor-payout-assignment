@@ -264,6 +264,7 @@ Handlers do not issue SQL or access the database directly. Repository and servic
 - Read-only payout lists use MVCC and a repeatable-read transaction; they do not take the mutation advisory lock.
 - Requests are bounded, SQL is parameterized, and the runtime container uses a nonroot user. The exercise does not add an authentication system or client-side-only approval authorization.
 - The UI presents upload errors and duplicates, loading/empty/failure states, pagination, workflow state, and action results. The server remains authoritative for every transition.
+- Financial overview cards show **Total net payout**, **Sent amount**, and **Remaining payable** for the current page. Remaining payable includes DRAFT and APPROVED payouts; it decreases only after a successful SENT transition. Exact integer-paise totals are refreshed from the server after actions. The vendor count covers the selected week; the draft count is page-scoped.
 
 ## Tests and local development
 
@@ -355,7 +356,7 @@ Tests cover the slab and surcharge boundaries, ISO-year transitions, exact decim
 
 ### Continuous integration
 
-[The GitHub Actions workflow](.github/workflows/ci.yml) runs Linux Go race tests with an isolated PostgreSQL service, `go vet`, and Node 22 frontend installation/tests/build/audit. A separate job builds a fresh Compose stack, waits for readiness, checks the compiled frontend, runs the same HTTP acceptance script, and always removes its disposable stack and volumes. The workflow has been authored and its YAML validated locally; it has **not yet been executed on GitHub Actions**, so it is not evidence of a completed Docker or Linux race run.
+[The GitHub Actions workflow](.github/workflows/ci.yml) runs Linux Go race tests with an isolated PostgreSQL service, `go vet`, and Node 22 frontend installation/tests/build/audit. A separate job builds a fresh Compose stack, waits for readiness, checks the compiled frontend, runs the same HTTP acceptance script, and always removes its disposable stack and volumes. [The baseline CI run](https://github.com/Rahulrao0375/vendor-payout-assignment/actions/runs/46171290951) passed both jobs, including the fresh Docker stack and Linux race tests. Each subsequent source push triggers a new run.
 
 ## If volume grows to 10 lakh shipments per week
 

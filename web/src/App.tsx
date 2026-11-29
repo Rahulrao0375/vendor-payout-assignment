@@ -173,6 +173,8 @@ export default function App() {
   };
 
   const net = (data?.items || []).reduce((total, payout) => total + amountToPaise(payout.net), 0n);
+  const sentNet = (data?.items || []).reduce((total, payout) => payout.status === 'SENT' ? total + amountToPaise(payout.net) : total, 0n);
+  const remainingNet = net - sentNet;
   const draftCount = (data?.items || []).filter(payout => payout.status === 'DRAFT').length;
 
   return <>
@@ -192,10 +194,14 @@ export default function App() {
       {!validWeek && <div className="notice error" role="alert"><Icon name="info"/><span>Select a valid ISO week to view or calculate payouts.</span></div>}
       {notice && <div className={`notice ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}><Icon name={notice.kind === 'error' ? 'info' : 'check'}/><span>{notice.message}</span><button aria-label="Dismiss notification" onClick={() => setNotice(null)}><Icon name="close"/></button></div>}
 
-      <section className="stats-grid" aria-label="Payout overview">
-        <Stat icon="file" label="Vendor payouts" value={data ? formatCount(data.total) : '—'} detail={`For ${week || 'the selected week'}`}/>
-        <Stat icon="wallet" label="Net payout" value={data ? formatPaise(net) : '—'} detail="Total on this page · after 2% TDS"/>
-        <Stat icon="clock" label="Awaiting approval" value={data ? formatCount(draftCount) : '—'} detail="Draft payouts on this page"/>
+      <div className="stats-context">
+        <span><strong>{data ? formatCount(data.total) : '—'}</strong> vendor payouts for {week || 'the selected week'}</span>
+        <span><strong>{data ? formatCount(draftCount) : '—'}</strong> awaiting approval on this page</span>
+      </div>
+      <section className="stats-grid" aria-label="Payout overview" aria-live="polite">
+        <Stat icon="wallet" label="Total net payout" value={data ? formatPaise(net) : '—'} detail="All statuses on this page · after 2% TDS"/>
+        <Stat icon="check" label="Sent amount" value={data ? formatPaise(sentNet) : '—'} detail="Marked sent on this page"/>
+        <Stat icon="clock" label="Remaining payable" value={data ? formatPaise(remainingNet) : '—'} detail="Draft + approved on this page"/>
       </section>
 
       <div className="workspace-grid">
