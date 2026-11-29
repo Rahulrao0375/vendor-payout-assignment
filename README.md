@@ -2,6 +2,34 @@
 
 A small shipment-to-payout application: upload shipment CSVs, calculate a vendor's weekly payment, review it, approve it, and mark it sent. The React interface and Go API are served from one origin. PostgreSQL is the source of truth for shipments, payouts, workflow state, and successful send-idempotency responses.
 
+## Application screenshots
+
+The screenshots below show the React dashboard consuming the Go REST API with synthetic shipment data. They capture different stages of the demo. Financial overview cards apply to the current page; the vendor count covers the selected week. The screenshots use the native local preview on port `18080`; Docker Compose uses port `8080` by default.
+
+### Payout overview and remaining payable
+
+Total net payout, sent amount and remaining payable reconcile after a payout is marked `SENT`. Approving a payout keeps its amount in remaining payable.
+
+![Payout overview showing total net, sent amount and remaining payable](docs/screenshots/payout-overview.png)
+
+### Weekly payouts and workflow actions
+
+The vendor table shows shipment counts, gross amounts, TDS, net payouts and workflow states. Draft payouts expose the approval action; sent payouts are marked completed.
+
+![Weekly vendor payouts with draft and sent statuses and approval actions](docs/screenshots/weekly-payouts.png)
+
+### Pagination and duplicate-safe re-upload
+
+The table supports server-side pagination. This import report shows a repeat upload of `mixed_10000.csv`: **0 inserted, 9,500 duplicates ignored and 500 rejected**. On its first upload to a database without these IDs, the same file produces **8,500 inserts, 1,000 duplicates and 500 rejections**.
+
+![Second payout page and the duplicate-safe repeat-upload report](docs/screenshots/pagination-and-reupload.png)
+
+### Row-level validation feedback
+
+Rejected records include their physical CSV row number and a reason, such as an invalid delivery date or missing/nonpositive weight. Valid records can be saved while invalid records are reported for correction.
+
+![CSV import report listing rejected row numbers and validation reasons](docs/screenshots/import-validation.png)
+
 ## Stack
 
 | Component | Choice |
