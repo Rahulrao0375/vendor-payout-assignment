@@ -105,6 +105,10 @@ The first sample's expected calculated amounts are:
 | V001 | 2 | 26.00 | 0.52 | 25.48 |
 | V002 | 1 | 12.00 | 0.24 | 11.76 |
 
+### Optional public demo
+
+For a reviewer-accessible HTTPS link, `render.yaml` defines an optional Render deployment of the same Docker application and PostgreSQL 17 database. See [public demo deployment and verification](docs/PUBLIC_DEMO.md). The configuration uses free instance plans; Render's free service can sleep when idle, and its free database expires after 30 days. This repository does not imply that a hosted demo is already live.
+
 ## API
 
 The exact assignment routes below are available. The same routes also work under `/api`, which is the prefix used by the frontend. All successful business endpoints return **200 OK**. These examples use a POSIX-compatible shell; in Windows PowerShell, call `curl.exe` instead of the `curl` alias and use a literal URL or set `$env:BASE_URL`.

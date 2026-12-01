@@ -1,0 +1,31 @@
+# Optional public demo deployment; local Docker Compose remains unchanged.
+services:
+  - type: web
+    name: clearledger-vendor-payout
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: APP_ADDR
+        value: ":10000"
+      - key: PORT
+        value: "10000"
+      - key: STATIC_DIR
+        value: /app/web
+      - key: DATABASE_URL
+        fromDatabase:
+          name: clearledger-payout-db
+          property: connectionString
+
+databases:
+  - name: clearledger-payout-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    databaseName: vendor_payout
+    user: payout
+    ipAllowList: []
