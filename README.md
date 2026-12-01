@@ -2,6 +2,14 @@
 
 A small shipment-to-payout application: upload shipment CSVs, calculate a vendor's weekly payment, review it, approve it, and mark it sent. The React interface and Go API are served from one origin. PostgreSQL is the source of truth for shipments, payouts, workflow state, and successful send-idempotency responses.
 
+## Live demo
+
+**[Open ClearLedger](https://clearledger-vendor-payout.onrender.com/)** — public access; no GitHub sign-in required.
+
+Verified on **1 December 2026** with 20 live checks covering health, dashboard assets, CSV validation, exact payout calculations, approval/send transitions, send idempotency and duplicate-safe re-upload. Synthetic sample payouts are available in **2026-W49**: total net `37.24`, sent `25.48`, remaining payable `11.76` at verification time. Visitors share the same demo data, so later actions can change these figures. Marking a payout sent does not transfer money.
+
+The free web service may take about a minute to wake after inactivity. The free database expires 30 days after creation. See [deployment and demo notes](docs/PUBLIC_DEMO.md).
+
 ## Application screenshots
 
 The screenshots below show the React dashboard consuming the Go REST API with synthetic shipment data. They capture different stages of the demo. Financial overview cards apply to the current page; the vendor count covers the selected week. The screenshots use the native local preview on port `18080`; Docker Compose uses port `8080` by default.
@@ -107,7 +115,7 @@ The first sample's expected calculated amounts are:
 
 ### Optional public demo
 
-For a reviewer-accessible HTTPS link, `render.yaml` defines an optional Render deployment of the same Docker application and PostgreSQL 17 database. See [public demo deployment and verification](docs/PUBLIC_DEMO.md). The configuration uses free instance plans; Render's free service can sleep when idle, and its free database expires after 30 days. This repository does not imply that a hosted demo is already live.
+The live demo above uses `render.yaml` to deploy the same Docker application and PostgreSQL 17 database on Render. See [public demo deployment and verification](docs/PUBLIC_DEMO.md). The configuration uses free instance plans; Render's free service can sleep when idle, and its free database expires after 30 days.
 
 ## API
 

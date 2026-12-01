@@ -2,6 +2,14 @@
 
 The repository includes `render.yaml` to deploy the existing Docker image and a separate PostgreSQL 17 database. The React interface and Go REST API share one HTTPS origin. Local Docker Compose remains the assignment's reproducible setup.
 
+## Current live demo
+
+**https://clearledger-vendor-payout.onrender.com/**
+
+The deployment was verified on **1 December 2026** using 20 live checks, including public health and asset requests, CSV validation, exact money calculations, approval/send transitions, idempotent replay, invalid repeated-send rejection and duplicate-safe re-upload. A separate browser session confirmed that the dashboard loads without GitHub or Render authentication.
+
+The seeded synthetic examples use **2026-W49** (30 November-6 December 2026). At verification, V001 was `SENT` with net `25.48`, and V002 was `DRAFT` with net `11.76`; total net was `37.24`. The shared demo can change when visitors use it. The existing `samples/assignment.csv` remains the separate **2026-W47** walkthrough fixture.
+
 ## Deploy
 
 1. Sign in at https://dashboard.render.com/ and connect the GitHub account that owns this repository. Grant Render access to `vendor-payout-assignment` when prompted; the repository can remain private.
@@ -24,4 +32,4 @@ Keep shared demo data synthetic: this assignment has no login or per-reviewer is
 
 ## Free-tier lifetime
 
-According to [Render's free-instance documentation](https://render.com/docs/free), a free web service sleeps after 15 minutes without inbound traffic and can take about one minute to wake. Free PostgreSQL expires 30 days after creation. Check the dashboard's current limits before deployment and keep this demo's review window in mind. A hosted URL has not been created merely by adding this configuration.
+According to [Render's free-instance documentation](https://render.com/docs/free), a free web service sleeps after 15 minutes without inbound traffic and can take about one minute to wake. Free PostgreSQL expires 30 days after creation. Check the dashboard's current limits before deployment and keep this demo's review window in mind. The current verified URL is listed at the top of this document.
