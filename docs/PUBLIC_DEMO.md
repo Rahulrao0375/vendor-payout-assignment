@@ -8,7 +8,11 @@ The repository includes `render.yaml` to deploy the existing Docker image and a 
 
 The deployment was verified on **1 December 2026** using 20 live checks, including public health and asset requests, CSV validation, exact money calculations, approval/send transitions, idempotent replay, invalid repeated-send rejection and duplicate-safe re-upload. A separate browser session confirmed that the dashboard loads without GitHub or Render authentication.
 
-The seeded synthetic examples use **2026-W49** (30 November-6 December 2026). At verification, V001 was `SENT` with net `25.48`, and V002 was `DRAFT` with net `11.76`; total net was `37.24`. The shared demo can change when visitors use it. The existing `samples/assignment.csv` remains the separate **2026-W47** walkthrough fixture.
+On **2 December 2026**, the default was expanded to **2026-W48** (23-29 November): **10,000 CSV rows, 9,500 accepted, 0 duplicates and 500 rejected**, across 20 synthetic vendors. The exact API response is recorded in `web/src/data/demo-import.json`; the downloadable file is `web/public/demo_10000.csv`. The initial report is explicitly labelled as a recorded sample import. Selecting or uploading a visitor's file clears/replaces it normally.
+
+All 20 vendors' amounts, all 500 physical error-row numbers, two-page pagination and a duplicate-safe replay were verified live. DEMO01 has 675 shipments to exercise the beyond-500 tier; DEMO02 has 275, and the remaining 18 vendors have 475 each. At setup, two sample payouts were `SENT`, one was `APPROVED`, and 17 were `DRAFT`. Existing data in other weeks was retained, including the smaller V001/V002 example in **2026-W49**. Visitors share the same database and can change these states.
+
+`VITE_DEMO_PREVIEW=true` enables the hosted preview during the Docker frontend build. Render supplies this non-secret setting as a build argument. Local Docker Compose defaults to normal mode, without a preloaded report or forced week. The recorded report is a historical API result, not a count of the visitor's current upload or a global upload-history feature.
 
 ## Deploy
 
@@ -19,6 +23,8 @@ The seeded synthetic examples use **2026-W49** (30 November-6 December 2026). At
 5. Open the web service's actual `https://...onrender.com` URL from the dashboard. Copy the assigned URL rather than assuming a particular hostname is available.
 
 The app listens on all interfaces on port `10000`. Render forwards HTTPS requests to that port and checks `/health/ready`. The database accepts internal connections only. Automatic application redeploys are disabled; use a manual deploy after reviewing later code changes.
+
+For a newly created database, import `web/public/demo_10000.csv` through `/shipments/upload` and calculate **2026-W48** before enabling the hosted preview. Re-importing the seeded CSV returns **0 inserted, 9,500 duplicates and 500 errors**; it does not insert/pay the valid shipments twice. The recorded first-import report retains its original 9,500 accepted count.
 
 ## Verify before sharing
 

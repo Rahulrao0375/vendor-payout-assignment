@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import { api, ApiError } from './lib/api';
+import { getDemoImportPreview } from './lib/demo';
 import { amountToPaise, formatCount, formatMoney, formatPaise, isoWeek, sampleCsv, weekLabel, weekStart } from './lib/format';
 import type { Payout, PayoutPage, PayoutStatus, UploadResult } from './types';
 import { Icon } from './components/Icon';
@@ -8,6 +9,7 @@ import type { IconName } from './components/Icon';
 import { ConfirmSend } from './components/ConfirmSend';
 
 type Notice = { kind: 'success' | 'error'; message: string };
+type ImportReport = { name: string; result: UploadResult; recorded?: boolean };
 const statusLabels: Record<PayoutStatus, string> = { DRAFT: 'Draft', APPROVED: 'Approved', SENT: 'Sent' };
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 
@@ -43,7 +45,8 @@ function keyForSend(id: string, cache: Map<string, string>): string {
 }
 
 export default function App() {
-  const [week, setWeek] = useState(() => isoWeek());
+  const [demoPreview] = useState(getDemoImportPreview);
+  const [week, setWeek] = useState(() => demoPreview?.week ?? isoWeek());
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [snapshot, setSnapshot] = useState<{ key: string; data: PayoutPage } | null>(null);
@@ -55,7 +58,9 @@ export default function App() {
   const [fileError, setFileError] = useState('');
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [uploadReport, setUploadReport] = useState<{ name: string; result: UploadResult } | null>(null);
+  const [uploadReport, setUploadReport] = useState<ImportReport | null>(() => demoPreview
+    ? { name: demoPreview.name, result: demoPreview.result, recorded: true }
+    : null);
   const [calculating, setCalculating] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const [sendPayout, setSendPayout] = useState<Payout | null>(null);
@@ -162,14 +167,15 @@ export default function App() {
 
   const downloadSample = () => {
     if (!validWeek) return;
-    const url = URL.createObjectURL(new Blob([sampleCsv(week)], { type: 'text/csv;charset=utf-8' }));
+    const samplePreview = demoPreview && week === demoPreview.week ? demoPreview : null;
+    const url = samplePreview ? '/demo_10000.csv' : URL.createObjectURL(new Blob([sampleCsv(week)], { type: 'text/csv;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `shipments-${week}.csv`;
+    anchor.download = samplePreview ? samplePreview.name : `shipments-${week}.csv`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    if (!samplePreview) URL.revokeObjectURL(url);
   };
 
   const net = (data?.items || []).reduce((total, payout) => total + amountToPaise(payout.net), 0n);
@@ -193,6 +199,8 @@ export default function App() {
 
       {!validWeek && <div className="notice error" role="alert"><Icon name="info"/><span>Select a valid ISO week to view or calculate payouts.</span></div>}
       {notice && <div className={`notice ${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'}><Icon name={notice.kind === 'error' ? 'info' : 'check'}/><span>{notice.message}</span><button aria-label="Dismiss notification" onClick={() => setNotice(null)}><Icon name="close"/></button></div>}
+
+      {uploadReport?.recorded && week === demoPreview?.week && <section className="notice success" aria-label="Recorded demo import"><Icon name="file"/><span><strong>Recorded demo import</strong> · {formatCount(uploadReport.result.total_rows)} rows: {formatCount(uploadReport.result.inserted)} accepted · {formatCount(uploadReport.result.errors.length)} rejected. <a href="#report-heading">View report</a></span></section>}
 
       <div className="stats-context">
         <span><strong>{data ? formatCount(data.total) : '—'}</strong> vendor payouts for {week || 'the selected week'}</span>
@@ -238,7 +246,7 @@ export default function App() {
             </div>
             {fileError && <p className="field-error" role="alert">{fileError}</p>}
             <button className="button primary import-button" disabled={!file || uploading || calculating || pending !== null} onClick={upload}>{uploading ? <><span className="spinner"/>Importing shipments…</> : <><Icon name="upload"/>Import shipments</>}</button>
-            <button className="text-button sample-button" onClick={downloadSample} disabled={!validWeek}><Icon name="download"/>Download sample CSV</button>
+            <button className="text-button sample-button" onClick={downloadSample} disabled={!validWeek}><Icon name="download"/>{demoPreview && week === demoPreview.week ? `Download ${formatCount(demoPreview.result.total_rows)}-row demo CSV` : 'Download sample CSV'}</button>
             <details className="csv-help"><summary>CSV column guide<Icon name="chevron"/></summary><dl><div><dt>vendor_code</dt><dd>Vendor identifier</dd></div><div><dt>shipment_id</dt><dd>Unique across all shipments</dd></div><div><dt>delivered_at</dt><dd>YYYY-MM-DD</dd></div><div><dt>weight_kg</dt><dd>Positive decimal weight</dd></div></dl><p>Valid rows are saved. Duplicates are ignored, and rejected rows are reported.</p></details>
           </section>
 
@@ -246,7 +254,7 @@ export default function App() {
         </aside>
       </div>
 
-      {uploadReport && <section className="panel import-report" aria-labelledby="report-heading"><div className="panel-heading"><div><span className="mini-kicker">IMPORT REPORT</span><h2 id="report-heading">Every row, accounted for.</h2><p>{uploadReport.name}</p></div><span className="report-done"><Icon name="check"/>Import complete</span></div><div className="report-metrics"><div><span>Total rows</span><strong>{formatCount(uploadReport.result.total_rows)}</strong></div><div><span>Inserted</span><strong className="green">{formatCount(uploadReport.result.inserted)}</strong></div><div><span>Duplicates ignored</span><strong>{formatCount(uploadReport.result.duplicates)}</strong></div><div><span>Rejected</span><strong className={uploadReport.result.errors.length ? 'red' : ''}>{formatCount(uploadReport.result.errors.length)}</strong></div></div>{uploadReport.result.errors.length > 0 ? <div className="rejections"><h3>Rows that need your attention</h3><p>CSV row numbers include the header. Correct these rows and upload again; existing shipments won’t be counted twice.</p><div className="rejection-scroll"><table><thead><tr><th scope="col">CSV row</th><th scope="col">Reason</th></tr></thead><tbody>{uploadReport.result.errors.map((error, index) => <tr key={`${error.row}-${index}`}><td><span className="row-number">{error.row}</span></td><td>{error.reason}</td></tr>)}</tbody></table></div></div> : <div className="clean-import"><Icon name="check"/>No rejected rows. You’re ready to calculate payouts.</div>}</section>}
+      {uploadReport && <section className="panel import-report" aria-labelledby="report-heading"><div className="panel-heading"><div><span className="mini-kicker">{uploadReport.recorded ? 'RECORDED SAMPLE IMPORT' : 'IMPORT REPORT'}</span><h2 id="report-heading">Every row, accounted for.</h2><p>{uploadReport.name}{uploadReport.recorded && demoPreview ? ` · ${demoPreview.week}` : ''}</p></div><span className="report-done"><Icon name="check"/>{uploadReport.recorded ? 'Recorded sample import' : 'Import complete'}</span></div><div className="report-metrics"><div><span>Total rows</span><strong>{formatCount(uploadReport.result.total_rows)}</strong></div><div><span>Inserted</span><strong className="green">{formatCount(uploadReport.result.inserted)}</strong></div><div><span>Duplicates ignored</span><strong>{formatCount(uploadReport.result.duplicates)}</strong></div><div><span>Rejected</span><strong className={uploadReport.result.errors.length ? 'red' : ''}>{formatCount(uploadReport.result.errors.length)}</strong></div></div>{uploadReport.result.errors.length > 0 ? <div className="rejections"><h3>Rows that need your attention</h3><p>CSV row numbers include the header. Correct these rows and upload again; existing shipments won’t be counted twice.</p><div className="rejection-scroll"><table><thead><tr><th scope="col">CSV row</th><th scope="col">Reason</th></tr></thead><tbody>{uploadReport.result.errors.map((error, index) => <tr key={`${error.row}-${index}`}><td><span className="row-number">{error.row}</span></td><td>{error.reason}</td></tr>)}</tbody></table></div></div> : <div className="clean-import"><Icon name="check"/>No rejected rows. You’re ready to calculate payouts.</div>}</section>}
 
       <footer className="page-footer"><span>ClearLedger <span>·</span> Vendor payout workspace</span><span>Amounts in INR <span>·</span> ISO weeks, Monday–Sunday</span></footer>
     </main>

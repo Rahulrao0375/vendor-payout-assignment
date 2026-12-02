@@ -1,8 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { api, ApiError } from './lib/api';
+import { isoWeek } from './lib/format';
+import recordedDemo from './data/demo-import.json';
 import type { Payout, PayoutPage } from './types';
 
 vi.mock('./lib/api', async importOriginal => {
@@ -15,11 +17,103 @@ const paged = (items: Payout[], page = 1, total = items.length): PayoutPage => (
 const draft = payout('draft-id', 'V001');
 const approved = payout('approved-id', 'V002', 'APPROVED');
 const sent = payout('sent-id', 'V003', 'SENT');
+const demoWeek = recordedDemo.week;
+const otherWeek = demoWeek === '2026-W48' ? '2026-W49' : '2026-W48';
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubEnv('VITE_DEMO_PREVIEW', 'false');
   window.sessionStorage.clear();
   vi.mocked(api.list).mockResolvedValue(paged([draft, approved, sent]));
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe('recorded public demo preview', () => {
+  it('keeps the normal dashboard on the current week with no recorded upload', async () => {
+    render(<App />);
+    await screen.findByText('V001');
+    expect(screen.getByLabelText('Payout week')).toHaveValue(isoWeek());
+    expect(screen.queryByRole('region', { name: 'Recorded demo import' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Every row, accounted for.' })).not.toBeInTheDocument();
+    expect(api.upload).not.toHaveBeenCalled();
+  });
+
+  it('opens the configured demo week and accurately labels its recorded import report', async () => {
+    vi.stubEnv('VITE_DEMO_PREVIEW', 'true');
+    render(<App />);
+    await screen.findByText('V001');
+    expect(screen.getByLabelText('Payout week')).toHaveValue(demoWeek);
+    expect(api.list).toHaveBeenCalledWith(demoWeek, 1, 10, expect.any(AbortSignal));
+
+    const summary = screen.getByRole('region', { name: 'Recorded demo import' });
+    expect(summary).toHaveTextContent('10,000 rows');
+    expect(summary).toHaveTextContent('9,500 accepted');
+    expect(summary).toHaveTextContent('500 rejected');
+    const report = screen.getByRole('heading', { name: 'Every row, accounted for.' }).closest('section')!;
+    expect(within(report).getByText('Recorded sample import', { exact: true })).toBeInTheDocument();
+    expect(report).toHaveTextContent('demo_10000.csv');
+    expect(report).toHaveTextContent(demoWeek);
+    expect(within(report).getByText('Total rows').parentElement).toHaveTextContent('10,000');
+    expect(within(report).getByText('Inserted').parentElement).toHaveTextContent('9,500');
+    expect(within(report).getByText('Rejected').parentElement).toHaveTextContent('500');
+    expect(within(report).getAllByRole('row')).toHaveLength(501);
+    expect(api.upload).not.toHaveBeenCalled();
+  });
+
+  it('clears the recorded snapshot when a visitor chooses a file and shows only their actual result', async () => {
+    vi.stubEnv('VITE_DEMO_PREVIEW', 'true');
+    vi.mocked(api.upload).mockResolvedValue({ total_rows: 3, inserted: 2, duplicates: 0, errors: [{ row: 4, reason: 'weight_kg must be greater than 0' }] });
+    render(<App />);
+    await screen.findByText('V001');
+    expect(screen.getByRole('region', { name: 'Recorded demo import' })).toBeInTheDocument();
+
+    const file = new File(['vendor_code,shipment_id,delivered_at,weight_kg\nV001,NEW-1,2026-11-16,2\nV001,NEW-2,2026-11-16,3\nV001,NEW-3,2026-11-16,0'], 'reviewer.csv', { type: 'text/csv' });
+    await userEvent.upload(screen.getByLabelText('Shipment CSV file'), file);
+    expect(screen.queryByRole('region', { name: 'Recorded demo import' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Every row, accounted for.' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Import shipments' }));
+
+    await waitFor(() => expect(api.upload).toHaveBeenCalledWith(file));
+    const report = (await screen.findByRole('heading', { name: 'Every row, accounted for.' })).closest('section')!;
+    expect(within(report).getByText('reviewer.csv')).toBeInTheDocument();
+    expect(within(report).getByText('Inserted').parentElement).toHaveTextContent('2');
+    expect(within(report).getByText('Rejected').parentElement).toHaveTextContent('1');
+    expect(within(report).getByText('Import complete')).toBeInTheDocument();
+    expect(within(report).queryByText('Recorded sample import', { exact: true })).not.toBeInTheDocument();
+    expect(within(report).queryByText('9,500')).not.toBeInTheDocument();
+    expect(within(report).getAllByRole('row')).toHaveLength(2);
+  });
+
+  it('does not restore the demo week after a visitor chooses another week and refreshes', async () => {
+    vi.stubEnv('VITE_DEMO_PREVIEW', 'true');
+    render(<App />);
+    await screen.findByText('V001');
+    fireEvent.change(screen.getByLabelText('Payout week'), { target: { value: otherWeek } });
+    await waitFor(() => expect(api.list).toHaveBeenLastCalledWith(otherWeek, 1, 10, expect.any(AbortSignal)));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Refresh payouts' })).toBeEnabled());
+    await userEvent.click(screen.getByRole('button', { name: 'Refresh payouts' }));
+    await waitFor(() => expect(api.list).toHaveBeenCalledTimes(3));
+    expect(screen.getByLabelText('Payout week')).toHaveValue(otherWeek);
+    expect(api.list).toHaveBeenLastCalledWith(otherWeek, 1, 10, expect.any(AbortSignal));
+  });
+
+  it('downloads the actual large-demo CSV only for the configured demo week', async () => {
+    vi.stubEnv('VITE_DEMO_PREVIEW', 'true');
+    let download: { path: string; name: string } | undefined;
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      download = { path: new URL(this.href).pathname, name: this.download };
+    });
+    render(<App />);
+    await screen.findByText('V001');
+    await userEvent.click(screen.getByRole('button', { name: 'Download 10,000-row demo CSV' }));
+    expect(download).toEqual({ path: '/demo_10000.csv', name: 'demo_10000.csv' });
+    fireEvent.change(screen.getByLabelText('Payout week'), { target: { value: otherWeek } });
+    expect(screen.getByRole('button', { name: 'Download sample CSV' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Download 10,000-row demo CSV' })).not.toBeInTheDocument();
+  });
 });
 
 describe('vendor payout dashboard', () => {

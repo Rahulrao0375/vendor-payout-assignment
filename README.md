@@ -6,7 +6,9 @@ A small shipment-to-payout application: upload shipment CSVs, calculate a vendor
 
 **[Open ClearLedger](https://clearledger-vendor-payout.onrender.com/)** — public access; no GitHub sign-in required.
 
-Verified on **1 December 2026** with 20 live checks covering health, dashboard assets, CSV validation, exact payout calculations, approval/send transitions, send idempotency and duplicate-safe re-upload. Synthetic sample payouts are available in **2026-W49**: total net `37.24`, sent `25.48`, remaining payable `11.76` at verification time. Visitors share the same demo data, so later actions can change these figures. Marking a payout sent does not transfer money.
+The hosted dashboard defaults to a **10,000-row synthetic import in 2026-W48**: **9,500 accepted, 0 duplicates and 500 rejected** across 20 vendors. These counts were recorded from an actual API import on **2 December 2026**; the recorded sample report is visible to new visitors. Download the same CSV from the dashboard or [the repository](web/public/demo_10000.csv). A visitor's own file selection clears the recorded report, and their upload displays its actual result.
+
+All 20 vendors' amounts, all 500 physical error-row numbers, two-page pagination and duplicate-safe re-upload were verified against the live service. The earlier 20-check smoke test also covered health, dashboard assets, approval/send transitions and send idempotency. The smaller example remains in **2026-W49**. Visitors share the same demo data, so later actions can change payout figures. Marking a payout sent does not transfer money.
 
 The free web service may take about a minute to wake after inactivity. The free database expires 30 days after creation. See [deployment and demo notes](docs/PUBLIC_DEMO.md).
 

@@ -1,0 +1,2012 @@
+{
+  "week": "2026-W48",
+  "name": "demo_10000.csv",
+  "recordedAt": "2026-12-02T07:06:14.235701+00:00",
+  "result": {
+    "total_rows": 10000,
+    "inserted": 9500,
+    "duplicates": 0,
+    "errors": [
+      {
+        "row": 21,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 41,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 61,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 81,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 1041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 1061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 1141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 1161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 1241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 1261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 1341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 1361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 1441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 1461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 1541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 1561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 1641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 1661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 1741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 1761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 1841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 1861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 1921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 1941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 1961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 1981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 2041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 2061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 2141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 2161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 2241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 2261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 2341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 2361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 2441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 2461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 2541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 2561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 2641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 2661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 2741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 2761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 2841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 2861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 2921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 2941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 2961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 2981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 3041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 3061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 3141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 3161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 3241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 3261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 3341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 3361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 3441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 3461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 3541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 3561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 3641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 3661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 3741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 3761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 3841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 3861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 3921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 3941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 3961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 3981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 4041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 4061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 4141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 4161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 4241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 4261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 4341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 4361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 4441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 4461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 4541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 4561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 4641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 4661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 4741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 4761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 4841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 4861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 4921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 4941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 4961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 4981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 5041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 5061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 5141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 5161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 5241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 5261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 5341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 5361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 5441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 5461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 5541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 5561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 5641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 5661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 5741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 5761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 5841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 5861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 5921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 5941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 5961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 5981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 6041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 6061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 6141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 6161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 6241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 6261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 6341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 6361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 6441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 6461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 6541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 6561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 6641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 6661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 6741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 6761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 6841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 6861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 6921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 6941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 6961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 6981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 7041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 7061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 7141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 7161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 7241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 7261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 7341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 7361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 7441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 7461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 7541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 7561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 7641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 7661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 7741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 7761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 7841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 7861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 7921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 7941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 7961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 7981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 8041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 8061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 8141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 8161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 8241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 8261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 8341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 8361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 8441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 8461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 8541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 8561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 8641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 8661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 8741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 8761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 8841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 8861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 8921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 8941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 8961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 8981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9021,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 9041,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 9061,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9081,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9101,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9121,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 9141,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 9161,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9181,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9201,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9221,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 9241,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 9261,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9281,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9301,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9321,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 9341,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 9361,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9381,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9401,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9421,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 9441,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 9461,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9481,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9501,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9521,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 9541,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 9561,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9581,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9601,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9621,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 9641,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 9661,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9681,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9701,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9721,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 9741,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 9761,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9781,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9801,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9821,
+        "reason": "vendor_code is required"
+      },
+      {
+        "row": 9841,
+        "reason": "shipment_id is required"
+      },
+      {
+        "row": 9861,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9881,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9901,
+        "reason": "invalid delivered_at"
+      },
+      {
+        "row": 9921,
+        "reason": "weight_kg is required"
+      },
+      {
+        "row": 9941,
+        "reason": "weight_kg must be greater than 0"
+      },
+      {
+        "row": 9961,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 9981,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      },
+      {
+        "row": 10001,
+        "reason": "invalid weight_kg: expected a positive decimal"
+      }
+    ]
+  }
+}

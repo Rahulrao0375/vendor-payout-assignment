@@ -10,6 +10,8 @@ services:
     healthCheckPath: /health/ready
     autoDeployTrigger: "off"
     envVars:
+      - key: VITE_DEMO_PREVIEW
+        value: "true"
       - key: APP_ADDR
         value: ":10000"
       - key: PORT
